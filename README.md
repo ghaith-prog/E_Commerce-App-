@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ecommerce_application_
 
 A new Flutter project.
@@ -14,3 +15,6 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# E_Commerce-App-
+>>>>>>> 08538ac80c31bb1508e17f992b7897935dbfcf6e
