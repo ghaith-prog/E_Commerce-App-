@@ -13,8 +13,6 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await SupabaseService.initialize();
-  // Register application-wide controllers early to ensure they are available
-  // before any widget tries to find them (avoids 'not found' errors).
   Get.put(CartViewModel());
   Get.put(ControlViewModel());
   Binding().dependencies;

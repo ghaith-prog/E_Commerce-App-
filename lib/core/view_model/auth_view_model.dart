@@ -27,6 +27,9 @@ class AuthViewModel extends GetxController {
   void onInit() {
     super.onInit();
     _user.bindStream(_auth.authStateChanges());
+    if (_auth.currentUser != null) {
+      GetcurrentuserData(_auth.currentUser!.uid);
+    }
   }
 
   @override
@@ -207,9 +210,10 @@ class AuthViewModel extends GetxController {
     try {
       await _auth
           .signInWithEmailAndPassword(email: email, password: password)
-          .then((value) {
-            print(value);
+          .then((value) async {
+            GetcurrentuserData(value.user!.uid);
           });
+      Get.offAll(ControlView());
     } catch (e) {
       print(e.toString());
       Get.snackbar("Error Login account", e.toString());
@@ -223,9 +227,12 @@ class AuthViewModel extends GetxController {
           .then((user) async {
             saveUser(user);
             await FirestoreUser().getCurrentUser(user.user!.uid).then((value) {
-              setUser(UserModel.fromJson((value.data()) as Map<String, dynamic>));
+              setUser(
+                UserModel.fromJson((value.data()) as Map<String, dynamic>),
+              );
             });
           });
+      Get.offAll(ControlView());
     } catch (e) {
       print(e.toString());
       Get.snackbar("Error Sign up account", e.toString());
@@ -234,7 +241,7 @@ class AuthViewModel extends GetxController {
 
   Future<void> saveUser(UserCredential userCredential) async {
     try {
-      print("💾 Tentative de sauvegarde dans Firestore...");
+      print(" Tentative de sauvegarde dans Firestore...");
 
       // Vérifier si l'utilisateur existe déjà dans Firestore
       final existingUser = await _firestoreUser.getUserById(
@@ -265,6 +272,12 @@ class AuthViewModel extends GetxController {
       print("❌ Erreur lors de la sauvegarde Firestore: $e");
       // Ne pas bloquer le flux même si Firestore échoue
     }
+  }
+
+  void GetcurrentuserData(String uid) async {
+    await FirestoreUser().getCurrentUser(uid).then((value) {
+      setUser(UserModel.fromJson((value.data()) as Map<String, dynamic>));
+    });
   }
 
   void setUser(UserModel usermodel) async {
